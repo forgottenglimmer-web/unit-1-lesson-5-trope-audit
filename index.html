@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 1 Final Mission: The Asian Representation Trope Audit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --charcoal: #2A2A2A;
+            --white: #FFFFFF;
+            --light-gray: #F5F7FA;
+            --electric-blue: #0055FF;
+            --success-green: #00C853;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --accent-glow: rgba(0, 85, 255, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-gray);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Nav/Header (Mockup) */
+        header {
+            background: var(--white);
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--charcoal);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+        .logo i {
+            color: var(--electric-blue);
+        }
+
+        .badge {
+            background: rgba(0, 85, 255, 0.1);
+            color: var(--electric-blue);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Section 1: The Mission Brief */
+        .mission-section {
+            display: flex;
+            min-height: 85vh;
+            background: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission-content {
+            flex: 1.2;
+            padding: 6rem 5%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .mission-content h1 {
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            line-height: 1.05;
+            color: var(--charcoal);
+            margin-bottom: 2rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .mission-content h1 span {
+            color: var(--electric-blue);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .mission-content h1 span::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 5px;
+            width: 100%;
+            height: 8px;
+            background: var(--accent-glow);
+            z-index: -1;
+        }
+
+        .mission-pitch {
+            font-size: 1.4rem;
+            color: var(--text-main);
+            border-left: 4px solid var(--electric-blue);
+            padding-left: 1.5rem;
+            margin-bottom: 2rem;
+            font-weight: 400;
+            max-width: 650px;
+            line-height: 1.5;
+        }
+
+        .mission-image {
+            flex: 1;
+            background: url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&q=80&w=2000') center/cover no-repeat;
+            position: relative;
+        }
+        
+        /* Soft gradient overlay for transition */
+        .mission-image::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to right, var(--white) 0%, transparent 40%);
+        }
+
+        /* Section 2: Professional Role Descriptions */
+        .roles-section {
+            padding: 8rem 5%;
+            background: var(--charcoal);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .roles-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+        }
+
+        .roles-section p.subtitle {
+            color: #BBBBBB;
+            margin-bottom: 4rem;
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .role-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 3rem 2.5rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .role-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--electric-blue);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .role-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .role-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .role-icon {
+            font-size: 2.2rem;
+            color: var(--electric-blue);
+            margin-bottom: 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 70px;
+            height: 70px;
+            background: rgba(0, 85, 255, 0.15);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .role-card:hover .role-icon {
+            background: var(--electric-blue);
+            color: var(--white);
+            transform: rotate(-5deg) scale(1.1);
+        }
+
+        .role-title {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .role-alias {
+            color: var(--electric-blue);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+            display: block;
+            font-weight: 700;
+        }
+
+        .job-duties {
+            list-style: none;
+            opacity: 0.85;
+        }
+
+        .job-duties li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .job-duties li i {
+            color: var(--success-green);
+            margin-top: 4px;
+            font-size: 0.9rem;
+        }
+
+        /* Section 3: Timeline & Rubric */
+        .execution-section {
+            padding: 8rem 5%;
+            background: var(--light-gray);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            font-size: 2.2rem;
+            color: var(--charcoal);
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            letter-spacing: -0.5px;
+        }
+        
+        .section-header i {
+            color: var(--electric-blue);
+            background: rgba(0, 85, 255, 0.1);
+            padding: 0.8rem;
+            border-radius: 12px;
+            font-size: 1.5rem;
+        }
+
+        /* Timeline Roadmap */
+        .roadmap {
+            position: relative;
+            padding-left: 2.5rem;
+        }
+
+        .roadmap::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            bottom: 10px;
+            width: 2px;
+            background: rgba(0,0,0,0.1);
+        }
+
+        .roadmap-step {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        .roadmap-step::before {
+            content: '';
+            position: absolute;
+            left: -2.85rem;
+            top: 0;
+            width: 24px;
+            height: 24px;
+            background: var(--light-gray);
+            border: 4px solid var(--electric-blue);
+            border-radius: 50%;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+
+        .roadmap-step:hover::before {
+            background: var(--electric-blue);
+            box-shadow: 0 0 0 6px rgba(0, 85, 255, 0.2);
+        }
+
+        .step-number {
+            font-size: 0.85rem;
+            color: var(--electric-blue);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.3rem;
+        }
+
+        .step-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--charcoal);
+            margin-bottom: 0.5rem;
+        }
+
+        .step-desc {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Interactive Rubric */
+        .rubric-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .checklist-item {
+            background: var(--light-gray);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .checklist-item:hover {
+            transform: translateX(5px);
+            background: var(--white);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            border-color: rgba(0,0,0,0.05);
+        }
+
+        .checklist-item.checked {
+            border-left: 4px solid var(--success-green);
+            background: var(--white);
+            box-shadow: 0 5px 15px rgba(0, 200, 83, 0.08);
+        }
+
+        .check-circle {
+            width: 28px;
+            height: 28px;
+            border: 2px solid #ccc;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .checklist-item.checked .check-circle {
+            background: var(--success-green);
+            border-color: var(--success-green);
+        }
+
+        .check-circle i {
+            color: white;
+            font-size: 14px;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .checklist-item.checked .check-circle i {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .checklist-content h4 {
+            font-size: 1.15rem;
+            color: var(--charcoal);
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+        }
+
+        .checklist-content p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Glossary Sidebar */
+        .glossary-wrapper {
+            margin-top: 4rem;
+            background: var(--charcoal);
+            color: var(--white);
+            padding: 2.5rem;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .glossary-wrapper::after {
+            content: '\f02d'; /* FontAwesome book icon */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: -20px;
+            bottom: -30px;
+            font-size: 10rem;
+            color: rgba(255,255,255,0.03);
+        }
+
+        .glossary-title {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--electric-blue);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+
+        .glossary-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .term {
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 0.8rem;
+        }
+
+        .term-name {
+            font-weight: 600;
+            color: var(--white);
+            margin-right: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .term-def {
+            font-size: 0.95rem;
+            color: #BBBBBB;
+            display: block;
+            margin-top: 0.3rem;
+        }
+
+        @media (max-width: 1024px) {
+            .execution-section {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mission-section {
+                flex-direction: column;
+            }
+            .mission-content {
+                padding: 4rem 5%;
+            }
+            .mission-image {
+                min-height: 300px;
+            }
+            .mission-content h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><i class="fa-solid fa-layer-group"></i> MediaLit Agency</div>
+        <div class="badge">Project Unit 1</div>
+    </header>
+
+    <!-- Section 1: The Mission Brief -->
+    <section class="mission-section">
+        <div class="mission-content">
+            <h1>The Asian<br>Representation<br><span>Trope Audit</span></h1>
+            <div class="mission-pitch">
+                "You are now Diversity Consultants. Your mission is to audit a modern media text and present a report on its authenticity and use of tropes."
+            </div>
+            <p style="color: var(--text-muted); max-width: 550px; font-size: 1.1rem;">
+                Your agency has been hired to analyze a TV series, movie, or ad. We need critical thinkers to identify stereotypes and propose authentic alternatives. Are you ready for the challenge?
+            </p>
+        </div>
+        <div class="mission-image"></div>
+    </section>
+
+    <!-- Section 2: Professional Role Descriptions -->
+    <section class="roles-section">
+        <h2>The Consulting Team</h2>
+        <p class="subtitle">Choose your professional role for this mission.</p>
+
+        <div class="roles-grid">
+            <!-- Role 1 -->
+            <div class="role-card">
+                <div class="role-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                <h3 class="role-title">The Lead Researcher</h3>
+                <span class="role-alias">"The Evidence Collector"</span>
+                <ul class="job-duties">
+                    <li><i class="fa-solid fa-check"></i> Conduct the Media Census.</li>
+                    <li><i class="fa-solid fa-check"></i> Identify specific tropes in the media text.</li>
+                    <li><i class="fa-solid fa-check"></i> Collect quotes, scenes, and data as evidence.</li>
+                    <li><i class="fa-solid fa-check"></i> Fact-check the team's analysis.</li>
+                </ul>
+            </div>
+
+            <!-- Role 2 -->
+            <div class="role-card">
+                <div class="role-icon"><i class="fa-solid fa-pen-nib"></i></div>
+                <h3 class="role-title">The Visual Designer</h3>
+                <span class="role-alias">"The Storyteller"</span>
+                <ul class="job-duties">
+                    <li><i class="fa-solid fa-check"></i> Select powerful clips and images.</li>
+                    <li><i class="fa-solid fa-check"></i> Create a clean, professional presentation layout.</li>
+                    <li><i class="fa-solid fa-check"></i> Ensure the visual design matches the agency style.</li>
+                    <li><i class="fa-solid fa-check"></i> Organize information so it is easy to read.</li>
+                </ul>
+            </div>
+
+            <!-- Role 3 -->
+            <div class="role-card">
+                <div class="role-icon"><i class="fa-solid fa-microphone-lines"></i></div>
+                <h3 class="role-title">The Speaker</h3>
+                <span class="role-alias">"The Advocate"</span>
+                <ul class="job-duties">
+                    <li><i class="fa-solid fa-check"></i> Deliver the oral presentation to the class.</li>
+                    <li><i class="fa-solid fa-check"></i> Explain the team's critical conclusions clearly.</li>
+                    <li><i class="fa-solid fa-check"></i> Practice pronunciation and voice projection.</li>
+                    <li><i class="fa-solid fa-check"></i> Answer questions from the audience.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Timeline & Success Criteria -->
+    <section class="execution-section">
+        
+        <!-- Timeline -->
+        <div>
+            <h2 class="section-header"><i class="fa-solid fa-route"></i> Project Roadmap</h2>
+            <div class="roadmap">
+                <div class="roadmap-step">
+                    <div class="step-number">Phase 01</div>
+                    <h3 class="step-title">Selection</h3>
+                    <p class="step-desc">Choose a modern media text (TV series, movie, or ad) that features Asian characters.</p>
+                </div>
+                <div class="roadmap-step">
+                    <div class="step-number">Phase 02</div>
+                    <h3 class="step-title">The Audit</h3>
+                    <p class="step-desc">Use the Media Census tool to collect data. Identify any presence of the "Tech Genius" or "Martial Artist" tropes.</p>
+                </div>
+                <div class="roadmap-step">
+                    <div class="step-number">Phase 03</div>
+                    <h3 class="step-title">Analysis</h3>
+                    <p class="step-desc">Discuss with your team. Is the representation authentic or a stereotype? Does it show "Insider Agency"?</p>
+                </div>
+                <div class="roadmap-step">
+                    <div class="step-number">Phase 04</div>
+                    <h3 class="step-title">Final Pitch</h3>
+                    <p class="step-desc">Present your Diversity Report to the class. Defend your findings with clear evidence.</p>
+                </div>
+            </div>
+
+            <!-- Glossary -->
+            <div class="glossary-wrapper">
+                <h3 class="glossary-title"><i class="fa-solid fa-spell-check"></i> Consultant's Glossary</h3>
+                <div class="glossary-list">
+                    <div class="term">
+                        <span class="term-name">Consultant:</span>
+                        <span class="term-def">An expert hired to give professional advice.</span>
+                    </div>
+                    <div class="term">
+                        <span class="term-name">Criteria:</span>
+                        <span class="term-def">The standards used to judge or evaluate something.</span>
+                    </div>
+                    <div class="term">
+                        <span class="term-name">Delivery:</span>
+                        <span class="term-def">The way a speech or presentation is spoken and presented.</span>
+                    </div>
+                    <div class="term">
+                        <span class="term-name">Findings:</span>
+                        <span class="term-def">The results and conclusions of an investigation or audit.</span>
+                    </div>
+                    <div class="term">
+                        <span class="term-name">Milestone:</span>
+                        <span class="term-def">An important stage or step in a project's timeline.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rubric -->
+        <div>
+            <h2 class="section-header"><i class="fa-solid fa-list-check"></i> Success Criteria</h2>
+            <div class="rubric-card">
+                <p style="margin-bottom: 2rem; color: var(--text-muted); font-size: 1.05rem;">Click the items to track your team's progress before the final pitch.</p>
+                
+                <div class="checklist-item" onclick="this.classList.toggle('checked')">
+                    <div class="check-circle"><i class="fa-solid fa-check"></i></div>
+                    <div class="checklist-content">
+                        <h4>Critical Analysis</h4>
+                        <p>We accurately identified tropes and explained their impact on the audience.</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="this.classList.toggle('checked')">
+                    <div class="check-circle"><i class="fa-solid fa-check"></i></div>
+                    <div class="checklist-content">
+                        <h4>Evidence-Based</h4>
+                        <p>We used specific examples (quotes, scenes) to support our conclusions.</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="this.classList.toggle('checked')">
+                    <div class="check-circle"><i class="fa-solid fa-check"></i></div>
+                    <div class="checklist-content">
+                        <h4>Digital Competence</h4>
+                        <p>Our presentation is visually clean, organized, and uses media effectively.</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="this.classList.toggle('checked')">
+                    <div class="check-circle"><i class="fa-solid fa-check"></i></div>
+                    <div class="checklist-content">
+                        <h4>Language Accuracy</h4>
+                        <p>We used B1-level vocabulary (e.g., authentic, stereotype, agency) correctly.</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="this.classList.toggle('checked')">
+                    <div class="check-circle"><i class="fa-solid fa-check"></i></div>
+                    <div class="checklist-content">
+                        <h4>Professional Delivery</h4>
+                        <p>The Speaker delivered the presentation clearly with good pronunciation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+</body>
+</html>
